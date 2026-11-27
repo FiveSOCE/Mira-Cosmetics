@@ -73,7 +73,7 @@ public final class MiraCosmeticsPlugin extends JavaPlugin implements Listener, T
             command.setTabCompleter(this);
         }
 
-        getLogger().info("MiraCosmetics v" + getPluginMeta().getVersion() + " enabled with "
+        getLogger().info("MiraCosmetics v" + getDescription().getVersion() + " enabled with "
                 + service.cosmetics().size() + " registered cosmetic(s).");
     }
 
