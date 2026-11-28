@@ -77,7 +77,7 @@ public final class VisualEffectEngine implements Listener {
             case "crate_reward_rare" -> burst(player, location.clone().add(0, 1, 0), Color.fromRGB(80, 190, 255), 38, 0.65);
             case "crate_reward_legendary" -> {
                 burst(player, location.clone().add(0, 1, 0), Color.fromRGB(255, 190, 40), 65, 0.9);
-                player.spawnParticle(Particle.FIREWORK, location.clone().add(0, 1, 0), 30,
+                player.spawnParticle(Particle.FIREWORKS_SPARK, location.clone().add(0, 1, 0), 30,
                         0.55, 0.7, 0.55, 0.04);
             }
             case "pinata_spawn" -> {
@@ -311,12 +311,12 @@ public final class VisualEffectEngine implements Listener {
     }
 
     private void burst(Player player, Location center, Color color, int count, double spread) {
-        player.spawnParticle(Particle.DUST, center, count, spread, spread, spread, 0.02,
+        player.spawnParticle(Particle.REDSTONE, center, count, spread, spread, spread, 0.02,
                 new Particle.DustOptions(color, 1.0F));
     }
 
     private void dust(Player player, Location location, Color color, int count) {
-        player.spawnParticle(Particle.DUST, location, count, 0D, 0D, 0D, 0D,
+        player.spawnParticle(Particle.REDSTONE, location, count, 0D, 0D, 0D, 0D,
                 new Particle.DustOptions(color, 0.9F));
     }
 }
