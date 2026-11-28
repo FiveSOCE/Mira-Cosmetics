@@ -90,11 +90,11 @@ public final class MiraCosmeticsPlugin extends JavaPlugin implements Listener, T
     private void registerDefaults() {
         service.register(new Cosmetic("trail_flame", CosmeticType.TRAIL, "Flame Trail", Particle.FLAME));
         service.register(new Cosmetic("trail_hearts", CosmeticType.TRAIL, "Heart Trail", Particle.HEART));
-        service.register(new Cosmetic("join_totem", CosmeticType.JOIN, "Totem Arrival", Particle.TOTEM_OF_UNDYING));
+        service.register(new Cosmetic("join_totem", CosmeticType.JOIN, "Totem Arrival", Particle.TOTEM));
         service.register(new Cosmetic("kill_soul", CosmeticType.KILL, "Soul Kill", Particle.SOUL_FIRE_FLAME));
 
-        service.register(new Cosmetic("teleport_mira", CosmeticType.TELEPORT, "Mira Teleport Rings", Particle.DUST));
-        service.register(new Cosmetic("fly_white", CosmeticType.FLY, "White Flight Trail", Particle.DUST));
+        service.register(new Cosmetic("teleport_mira", CosmeticType.TELEPORT, "Mira Teleport Rings", Particle.REDSTONE));
+        service.register(new Cosmetic("fly_white", CosmeticType.FLY, "White Flight Trail", Particle.REDSTONE));
     }
 
     @Override
@@ -507,7 +507,7 @@ public final class MiraCosmeticsPlugin extends JavaPlugin implements Listener, T
                     double angle = (Math.PI * 2D * i) / points;
                     double x = center.getX() + Math.cos(angle) * radius;
                     double z = center.getZ() + Math.sin(angle) * radius;
-                    center.getWorld().spawnParticle(Particle.DUST, x, y, z, 1,
+                    center.getWorld().spawnParticle(Particle.REDSTONE, x, y, z, 1,
                             0D, 0D, 0D, 0D, colors[ring]);
                 }
             }
@@ -537,7 +537,7 @@ public final class MiraCosmeticsPlugin extends JavaPlugin implements Listener, T
                     plugin.getConfig().getDouble("effects.fly.spread-horizontal", 0.28D));
             double vertical = Math.max(0D,
                     plugin.getConfig().getDouble("effects.fly.spread-vertical", 0.10D));
-            player.getWorld().spawnParticle(Particle.DUST, trail,
+            player.getWorld().spawnParticle(Particle.REDSTONE, trail,
                     Math.max(1, plugin.getConfig().getInt("effects.fly.count", 8)),
                     horizontal, vertical, horizontal, 0D, white);
         }
