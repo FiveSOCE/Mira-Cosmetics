@@ -62,7 +62,7 @@ public final class CosmeticsGuiService implements Listener {
         ItemMeta meta = item.getItemMeta();
         meta.displayName(Component.text(name, color).decoration(TextDecoration.ITALIC, false));
         if (!loreLines.isEmpty()) {
-            meta.lore(loreLines.stream().map(line -> Component.text(line, NamedTextColor.GRAY)
+            meta.lore(loreLines.stream().<Component>map(line -> Component.text(line, NamedTextColor.GRAY)
                     .decoration(TextDecoration.ITALIC, false)).toList());
         }
         item.setItemMeta(meta);
