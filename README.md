@@ -1,3 +1,8 @@
+# MiraCosmetics
+
+Centralized Mira visual/audio authority for ecosystem cosmetic events.
+
+The sections below cover version-specific downloads, dependencies, commands, permissions and plugin features for the Mira server ecosystem.
 
 ## Downloads and compatibility
 
