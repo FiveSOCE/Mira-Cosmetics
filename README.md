@@ -1,4 +1,4 @@
-# MiraCosmetics
+# ValkyriaCosmetics
 
 Centralized Mira visual/audio authority for ecosystem cosmetic events.
 
@@ -6,14 +6,14 @@ Centralized Mira visual/audio authority for ecosystem cosmetic events.
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraCosmetics_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Cosmetics/releases/download/dev-1.18.2/MiraCosmetics_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | Not yet published | [Check releases](https://github.com/FiveSOCE/Mira-Cosmetics/releases) |
+| **Paper 1.18.2** | 17 | `MiraCosmetics_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Cosmetics/releases/download/dev-1.18.2/MiraCosmetics_1.18.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCosmetics_1.21.11-26.3.jar` | [Build status](https://github.com/FiveSOCE/Valkyria-Cosmetics/actions) |
 
-**Build status:** Version-specific direct links are provided where published. A GitHub Actions or Releases link means the corresponding versioned JAR has not been verified. Compilation alone does not establish in-game compatibility; intermediate versions 1.19–1.21.10 remain unverified unless specifically documented.
+**Build status:** Modern rebrand CI and release verification pending. In-game testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Cosmetics/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Cosmetics) · [All releases](https://github.com/FiveSOCE/Mira-Cosmetics/releases)
+[Legacy source](https://github.com/FiveSOCE/Valkyria-Cosmetics/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Cosmetics) · [All releases](https://github.com/FiveSOCE/Valkyria-Cosmetics/releases)
 
 ## Dependencies and installation
 
@@ -45,7 +45,7 @@ TELEPORT
 FLY
 ```
 
-MiraCosmetics also exposes shared event presentation for suite-owned systems such as:
+ValkyriaCosmetics also exposes shared event presentation for suite-owned systems such as:
 
 - teleport warmup/completion/cancellation
 - combat/bounty events
@@ -60,7 +60,7 @@ Visual and audio delivery can be controlled independently.
 
 ## Teleport Presentation
 
-MiraCosmetics is the suite authority for teleport visuals/audio.
+ValkyriaCosmetics is the suite authority for teleport visuals/audio.
 
 Successful Bukkit/Paper teleports can render the canonical origin/destination effect. Warmup consumers can explicitly start a warmup package, and cancellation can terminate that package cleanly.
 
@@ -89,13 +89,13 @@ This prevents cosmetic warmups from continuing after a real teleport has already
 
 ## Flight Presentation
 
-MiraFly remains the authority for whether a player is flying. MiraCosmetics owns the visual trail and throttling.
+MiraFly remains the authority for whether a player is flying. ValkyriaCosmetics owns the visual trail and throttling.
 
 Consumers can call the public flight presentation API without needing to know which particle/effect the player has selected.
 
 ## Audio Delivery
 
-MiraCosmetics supports different audiences depending on the event:
+ValkyriaCosmetics supports different audiences depending on the event:
 
 - actioning player only
 - nearby opted-in players
@@ -167,3 +167,7 @@ plugins/MiraCosmetics/
 - **Required:** MiraCore; matching Paper version and Java runtime.
 - **Optional integrations:** Essentials, MiraFly, MiraHomes, MiraWarps, MiraRTP, MiraFactions.
 - Back up plugin data, remove old JARs, and restart after installing the appropriate release.
+
+## Migration compatibility
+
+Legacy Java API classes, event identifiers, permission nodes, cosmetic ownership and equipped preferences remain supported. Existing files are copied from `plugins/MiraCosmetics/` without overwriting destination files. Back up both directories and never install both plugin JARs.

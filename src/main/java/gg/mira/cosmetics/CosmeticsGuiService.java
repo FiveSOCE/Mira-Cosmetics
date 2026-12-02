@@ -28,7 +28,7 @@ public final class CosmeticsGuiService implements Listener {
 
     public void open(Player player) {
         Inventory inventory = Bukkit.createInventory(new Holder(), 27,
-                Component.text("Mira Cosmetics", NamedTextColor.DARK_PURPLE));
+                Component.text("Valkyria Cosmetics", NamedTextColor.DARK_PURPLE));
 
         ItemStack filler = item(Material.GRAY_STAINED_GLASS_PANE, " ", NamedTextColor.GRAY, List.of());
         for (int i = 0; i < inventory.getSize(); i++) inventory.setItem(i, filler);

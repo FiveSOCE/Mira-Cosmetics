@@ -1,9 +1,10 @@
-name: MiraCosmetics
+name: ValkyriaCosmetics
+provides: [MiraCosmetics]
 version: 0.1.13
-main: gg.mira.cosmetics.MiraCosmeticsPlugin
+main: gg.valkyria.cosmetics.ValkyriaCosmeticsPlugin
 api-version: '1.21'
 author: FiveSOCE
-description: Centralized Mira visual/audio authority for ecosystem cosmetic events.
+description: Centralized Valkyria visual/audio authority for ecosystem cosmetic events.
 depend: [MiraCore]
 softdepend: [Essentials, MiraFly, MiraHomes, MiraWarps, MiraRTP, MiraFactions]
 commands:
@@ -14,3 +15,13 @@ commands:
 permissions:
   miracosmetics.use: {default: true}
   miracosmetics.admin: {default: op}
+
+  valkyriacosmetics.use:
+    default: false
+    children:
+      miracosmetics.use: true
+
+  valkyriacosmetics.admin:
+    default: false
+    children:
+      miracosmetics.admin: true

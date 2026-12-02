@@ -24,7 +24,7 @@ jobs:
           gradle-version: '8.10'
       - run: gradle clean compileJava -PpaperApiVersion=1.21.11-R0.1-SNAPSHOT -PcompileJavaVersion=21 -PbytecodeJavaVersion=21 --stacktrace
 
-  compatibility-26-2:
+  compatibility-26-3:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,10 +35,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.1.0'
-      - run: gradle clean compileJava -PpaperApiVersion=26.2.build.121-stable -PcompileJavaVersion=25 -PbytecodeJavaVersion=25 --stacktrace
+      - run: gradle clean compileJava -PpaperApiVersion=26.3.build.264-stable -PcompileJavaVersion=25 -PbytecodeJavaVersion=25 --stacktrace
 
   build:
-    needs: [compatibility-1-21-11, compatibility-26-2]
+    needs: [compatibility-1-21-11, compatibility-26-3]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -53,18 +53,27 @@ jobs:
       - run: gradle clean test build -PpaperApiVersion=1.21.11-R0.1-SNAPSHOT -PcompileJavaVersion=21 -PbytecodeJavaVersion=21 --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: MiraCosmetics-0.1.13
-          path: build/libs/MiraCosmetics-0.1.13.jar
+          name: ValkyriaCosmetics_1.21.11-26.3
+          path: build/libs/ValkyriaCosmetics_1.21.11-26.3.jar
           if-no-files-found: error
       - name: Publish release
         if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v0.1.13"
-          JAR="build/libs/MiraCosmetics-0.1.13.jar"
+          TAG="valkyria-modern-1.21.11-26.3"
+          JAR="build/libs/ValkyriaCosmetics_1.21.11-26.3.jar"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$JAR" --clobber
           else
-            gh release create "$TAG" "$JAR" --target "${{ github.sha }}" --title "MiraCosmetics v0.1.13" --notes "Teleport cosmetics now track real warmup lifecycles: EssentialsX warmups/cancellations, MiraWarps spawn queues, MiraFactions home/warp queues and MiraRTP searches. The animation starts when the queue starts and terminates on teleport or cancellation."
+            gh release create "$TAG" "$JAR" --target "${{ github.sha }}" --title "ValkyriaCosmetics v0.1.13" --notes "Teleport cosmetics now track real warmup lifecycles: EssentialsX warmups/cancellations, MiraWarps spawn queues, MiraFactions home/warp queues and MiraRTP searches. The animation starts when the queue starts and terminates on teleport or cancellation."
           fi
+      - name: Verify published release asset
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download valkyria-modern-1.21.11-26.3 --pattern ValkyriaCosmetics_1.21.11-26.3.jar --dir verified-release --clobber
+          test -s verified-release/ValkyriaCosmetics_1.21.11-26.3.jar
+          sha256sum verified-release/ValkyriaCosmetics_1.21.11-26.3.jar
+          jar tf verified-release/ValkyriaCosmetics_1.21.11-26.3.jar | grep -Fx 'gg/valkyria/cosmetics/ValkyriaCosmeticsPlugin.class'

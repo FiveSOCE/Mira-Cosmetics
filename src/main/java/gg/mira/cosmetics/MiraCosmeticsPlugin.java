@@ -27,7 +27,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.*;
 
-public final class MiraCosmeticsPlugin extends JavaPlugin implements Listener, TabExecutor {
+public class MiraCosmeticsPlugin extends JavaPlugin implements Listener, TabExecutor {
     private MiraCore core;
     private CosmeticService service;
     private CosmeticsGuiService gui;
@@ -73,7 +73,7 @@ public final class MiraCosmeticsPlugin extends JavaPlugin implements Listener, T
             command.setTabCompleter(this);
         }
 
-        getLogger().info("MiraCosmetics v" + getPluginMeta().getVersion() + " enabled with "
+        getLogger().info("ValkyriaCosmetics v" + getPluginMeta().getVersion() + " enabled with "
                 + service.cosmetics().size() + " registered cosmetic(s).");
     }
 
